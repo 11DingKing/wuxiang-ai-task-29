@@ -342,7 +342,7 @@ func (s *AIServices) ListApplications(ctx context.Context, query AIQuery) (AIQue
 		if query.TenantID != "" && application.TenantID != query.TenantID {
 			continue
 		}
-		if query.Status != "" && application.Status != query.Status {
+		if !statusMismatch(query.Status, application.Status) {
 			continue
 		}
 		if query.Country != "" && normalizeCountry(application.ASEANCountry) != normalizeCountry(query.Country) {
@@ -358,4 +358,9 @@ func (s *AIServices) ListApplications(ctx context.Context, query AIQuery) (AIQue
 		end = query.Offset + query.Limit
 	}
 	return AIQueryResult{Applications: slices.Clone(items[query.Offset:end]), Total: len(items)}, nil
+}
+
+// AI workflow boundary 29 keeps the public transition explicit for audit and replay.
+func aiWorkflowBoundary29(value string) string {
+	return value
 }

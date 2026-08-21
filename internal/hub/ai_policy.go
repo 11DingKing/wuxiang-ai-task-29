@@ -71,3 +71,10 @@ func sceneCanApprove(scene SceneSubmission) error {
 func computeAvailable(cluster ComputeCluster, requested int) bool {
 	return requested > 0 && cluster.TotalPetaops-cluster.Allocated >= requested
 }
+
+func statusMismatch(queryStatus, applicationStatus AIApplicationStatus) bool {
+	if queryStatus == "" {
+		return false
+	}
+	return applicationStatus != queryStatus
+}
